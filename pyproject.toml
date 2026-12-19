@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomedical-nli-clinical-trials"
+version = "0.1.0"
+description = "Safe Biomedical Natural Language Inference over Clinical Trial Reports (SemEval-2024 NLI4CT): multi-hop evidence parsing, DeBERTa-v3/XLNet fine-tuning, CoT prompting & perturbation robustness"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+transformers = [
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "datasets>=2.20.0",
+    "sentencepiece>=0.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
